@@ -1,0 +1,34 @@
+<div class="star-rating" role="radiogroup" [attr.aria-label]="ariaLabel" [attr.aria-readonly]="readonly"
+    [class.readonly]="readonly" (mouseleave)="onMouseLeave()">
+    <!-- Screen reader annoucment for the current value -->
+    <div class="sr-only" aria-live="polite" aria-atomic="true">
+        {{liveRegionText}}
+    </div>
+    <!-- Tooltip for the Hover value -->
+    <div class="tooltip" [class.visible]="tooltipVisible">
+        {{tooltipText}}
+    </div>
+    <button #starBtn *ngFor="let star of stars;let i = index" type="button" class="star-btn"
+        [class.active]="isStarActive(star)" [class.hover]="isStarHovered(star)" [attr.aria-checked]="isStarActive(star)"
+        [attr.aria-posinset]=" i + 1" [attr.aria-setsize]="max" [attr.tabindex]="i === 0 || isStarActive(star) ? 0 : -1"
+        [disabled]="readonly" (mouseenter)="onStarEnter(i)" (mousemove)="onStarMove($event, i)"
+        (keydown)="onKeyDown($event, i)" (click)="select(hoverValue || star)">
+        <span class="star-visual" aria-hidden="true">
+            <!-- Empty star background -->
+            <svg class="star-empty" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+            </svg>
+            <!-- Filled  star fore ground  -->
+            <div class="star-filled-wrapper" [style.width.%]="getFillPercentage(star)">
+                <svg class="star-filled" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                </svg>
+            </div>
+        </span>
+        <span class="sr-only">{{getLabel(star)}}</span>
+    </button>
+    <span *ngIf="showValue" class="rating-text" aria-hidden="true">
+        {{ internalValue.toFixed(1)}} /{{max}}
+    </span>
+</div>

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+// import { RatingFormComponent } from './rating-form/rating-form.component';
 
 @Component({
   selector: 'app-root',

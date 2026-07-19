@@ -1,0 +1,20 @@
+<form class="main-form" [formGroup]="ratingForm" (ngSubmit)="onSubmit()">
+    <div class="field">
+        <label>Your Rating *</label>
+        <app-star-rating [precision]="'half'" formControlName="rating" aria-label="Product Rating">
+        </app-star-rating>
+        @if(ratingForm.get('rating')?.invalid && ratingForm.get('rating')?.touched){
+        <span class="error">Please provide at least 0.5 stars rating</span>
+        }
+    </div>
+    <div class="field">
+        <label>Review *</label>
+        <textarea formControlName="review" row="5" placeholder="Share your experience"></textarea>
+        @if(ratingForm.get('review')?.invalid && ratingForm.get('review')?.touched){
+        <span class="error">Review must be at least 10 charater</span>
+        }
+    </div>
+    <button type="submit" [disabled]="ratingForm.invalid || ratingForm.pending">
+        {{ratingForm.pending ? 'Saving ...' : 'Submit Rating'}}
+    </button>
+</form>
